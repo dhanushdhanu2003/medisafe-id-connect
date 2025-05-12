@@ -39,7 +39,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const sidebar = useSidebar();
-  const isCollapsed = sidebar.state === "closed";
+  const isCollapsed = sidebar.state === "collapsed";
 
   const handleLogout = () => {
     logout();
