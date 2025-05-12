@@ -13,6 +13,14 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import FingerprintSearch from "./pages/FingerprintSearch";
 import PatientRegistration from "./pages/PatientRegistration";
+import PatientsList from "./pages/PatientsList";
+import PatientDetails from "./pages/PatientDetails";
+import Reports from "./pages/Reports";
+import MedicalReportDetail from "./pages/MedicalReportDetail";
+import CreateMedicalReport from "./pages/CreateMedicalReport";
+import Emergency from "./pages/Emergency";
+import Settings from "./pages/Settings";
+import Database from "./pages/Database";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -90,6 +98,28 @@ const App = () => (
                   </ProtectedRoute>
                 } 
               />
+              
+              {/* Patient routes */}
+              <Route 
+                path="/patients" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <PatientsList />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/patients/:id" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <PatientDetails />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
               <Route 
                 path="/patients/fingerprint" 
                 element={
@@ -106,6 +136,82 @@ const App = () => (
                   <ProtectedRoute>
                     <ProtectedLayout>
                       <PatientRegistration />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              
+              {/* Reports routes */}
+              <Route 
+                path="/reports" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <Reports />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/reports/:reportId" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <MedicalReportDetail />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/reports/new" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <CreateMedicalReport />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/reports/new/:patientId" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <CreateMedicalReport />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              
+              {/* Emergency route */}
+              <Route 
+                path="/emergency" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <Emergency />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              
+              {/* Admin routes */}
+              <Route 
+                path="/settings" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <Settings />
+                    </ProtectedLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/database" 
+                element={
+                  <ProtectedRoute>
+                    <ProtectedLayout>
+                      <Database />
                     </ProtectedLayout>
                   </ProtectedRoute>
                 } 
