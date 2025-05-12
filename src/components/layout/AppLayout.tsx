@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { NavLink } from "react-router-dom";
 import { 
-  Dashboard, 
+  LayoutDashboard, 
   User, 
   Users, 
   FileText, 
@@ -38,7 +38,8 @@ interface AppLayoutProps {
 export function AppLayout({ children }: AppLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const { collapsed } = useSidebar();
+  const sidebar = useSidebar();
+  const isCollapsed = sidebar.state === "closed";
 
   const handleLogout = () => {
     logout();
@@ -79,8 +80,8 @@ export function AppLayout({ children }: AppLayoutProps) {
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
         <Sidebar 
-          className={collapsed ? "w-16" : "w-64"}
-          collapsible
+          className={isCollapsed ? "w-16" : "w-64"}
+          collapsible="icon"
         >
           <SidebarContent>
             <SidebarGroup>
@@ -90,8 +91,8 @@ export function AppLayout({ children }: AppLayoutProps) {
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <NavLink to="/dashboard" className={navLinkClass}>
-                        <Dashboard className="mr-2 h-4 w-4" />
-                        {!collapsed && <span>Dashboard</span>}
+                        <LayoutDashboard className="mr-2 h-4 w-4" />
+                        {!isCollapsed && <span>Dashboard</span>}
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -107,7 +108,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     <SidebarMenuButton asChild>
                       <NavLink to="/patients" className={navLinkClass}>
                         <Users className="mr-2 h-4 w-4" />
-                        {!collapsed && <span>All Patients</span>}
+                        {!isCollapsed && <span>All Patients</span>}
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -115,7 +116,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     <SidebarMenuButton asChild>
                       <NavLink to="/patients/register" className={navLinkClass}>
                         <User className="mr-2 h-4 w-4" />
-                        {!collapsed && <span>Register Patient</span>}
+                        {!isCollapsed && <span>Register Patient</span>}
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -123,7 +124,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     <SidebarMenuButton asChild>
                       <NavLink to="/patients/fingerprint" className={navLinkClass}>
                         <Fingerprint className="mr-2 h-4 w-4" />
-                        {!collapsed && <span>Fingerprint Search</span>}
+                        {!isCollapsed && <span>Fingerprint Search</span>}
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -139,7 +140,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     <SidebarMenuButton asChild>
                       <NavLink to="/reports" className={navLinkClass}>
                         <FileText className="mr-2 h-4 w-4" />
-                        {!collapsed && <span>Reports</span>}
+                        {!isCollapsed && <span>Reports</span>}
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -147,7 +148,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     <SidebarMenuButton asChild>
                       <NavLink to="/emergency" className={navLinkClass}>
                         <Activity className="mr-2 h-4 w-4" />
-                        {!collapsed && <span>Emergency</span>}
+                        {!isCollapsed && <span>Emergency</span>}
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -164,7 +165,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                       <SidebarMenuButton asChild>
                         <NavLink to="/settings" className={navLinkClass}>
                           <Settings className="mr-2 h-4 w-4" />
-                          {!collapsed && <span>Settings</span>}
+                          {!isCollapsed && <span>Settings</span>}
                         </NavLink>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -172,7 +173,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                       <SidebarMenuButton asChild>
                         <NavLink to="/database" className={navLinkClass}>
                           <Database className="mr-2 h-4 w-4" />
-                          {!collapsed && <span>Database</span>}
+                          {!isCollapsed && <span>Database</span>}
                         </NavLink>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -188,7 +189,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 onClick={handleLogout}
               >
                 <LogOut className="mr-2 h-4 w-4" />
-                {!collapsed && <span>Logout</span>}
+                {!isCollapsed && <span>Logout</span>}
               </Button>
             </div>
           </SidebarContent>
