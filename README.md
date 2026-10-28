@@ -1,73 +1,185 @@
-# Welcome to your Lovable project
+🏥 Medi Assist – Biometric Emergency Healthcare Assistant
 
-## Project info
+Secure and Rapid Access to Emergency Medical Records
 
-**URL**: https://lovable.dev/projects/b6735062-6860-46bb-b987-9ad4a822442b
+📌 About the Project
 
-## How can I edit this code?
+Medi Assist is a biometric-based healthcare application designed to improve access to patient medical records during emergency situations. The system aims to help authorized healthcare professionals identify patients using fingerprint authentication and retrieve essential medical information when patients are unconscious or unable to communicate.
 
-There are several ways of editing your application.
+The project combines web technologies, REST APIs, database management, and biometric identification to support secure medical information access and improve coordination between participating healthcare facilities.
 
-**Use Lovable**
+🎯 Problem Statement
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/b6735062-6860-46bb-b987-9ad4a822442b) and start prompting.
+During medical emergencies, patients may be unconscious or unable to provide important information about their medical history, allergies, medications, and existing health conditions. Obtaining these details can delay treatment.
 
-Changes made via Lovable will be committed automatically to this repo.
+Medi Assist aims to address this problem by enabling biometric patient identification and secure access to available medical records, helping authorized healthcare professionals make informed decisions more efficiently.
 
-**Use your preferred IDE**
+✨ Key Features
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Biometric Identification: Fingerprint-based patient identification using compatible biometric hardware.
+- Patient Management: Maintain patient profiles and medical information.
+- Doctor Module: Support authorized doctors in accessing relevant patient records.
+- Emergency Access: Retrieve available medical information during emergency situations.
+- Medical Record Management: Organize and retrieve essential patient information.
+- Secure Authentication: Use JWT-based authentication for API access.
+- Hospital Data Sharing: Designed to support secure medical-record exchange between participating hospitals.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+🛠️ Technology Stack
 
-Follow these steps:
+Component| Technology
+Frontend| React.js
+Frontend Build Tool| Vite
+Mobile Application| React Native with Expo
+Backend| Python, Django REST Framework
+Database| MongoDB
+Database Tools| MongoDB Compass / MongoDB Atlas
+Authentication| JSON Web Tokens (JWT)
+API Documentation| Swagger, drf-yasg
+Biometric Hardware| R307 fingerprint sensor (planned integration)
+Version Control| Git and GitHub
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+🏗️ System Architecture
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+        Patient / Doctor / Administrator
+                       |
+              +------------------+
+              |   React.js UI    |
+              |  React Native    |
+              +------------------+
+                       |
+                   REST APIs
+                       |
+              +------------------+
+              | Django REST      |
+              | Framework        |
+              +------------------+
+                       |
+              +------------------+
+              | MongoDB Database |
+              +------------------+
+                       |
+              Medical Record Access
+                       |
+             Participating Hospitals
 
-# Step 3: Install the necessary dependencies.
-npm i
+Note: The diagram represents the intended architecture. Hardware integration and inter-hospital data synchronization depend on implementation.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+🧩 System Modules
+
+1. Patient Module
+
+- Patient registration and profile management.
+- Storage and retrieval of medical information.
+- Fingerprint enrollment and identification, where supported.
+
+2. Doctor Module
+
+- Doctor authentication.
+- Authorized access to patient medical records.
+- Retrieval of relevant medical history and medication information.
+
+3. Emergency Module
+
+- Patient identification during emergencies.
+- Rapid retrieval of available medical information.
+- Support for emergency treatment decisions.
+
+4. Dashboard Module
+
+- Overview of patients and system activities.
+- User and access management.
+- Navigation between application modules.
+
+🔐 Security
+
+- JWT-based API authentication.
+- Access control for authorized users.
+- Protection of sensitive patient information.
+- Secure handling of biometric templates where implemented.
+- HTTPS for secure communication in production deployments.
+
+🚀 Installation and Setup
+
+Prerequisites
+
+- Python 3.x
+- Node.js and npm
+- MongoDB
+- Git
+
+1. Clone the Repository
+
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd <YOUR_PROJECT_FOLDER>
+
+2. Set Up the Backend
+
+Navigate to the Django backend directory:
+
+cd backend
+python -m venv venv
+
+Activate the virtual environment.
+
+Windows:
+
+venv\Scripts\Activate.ps1
+
+Install the dependencies:
+
+pip install -r requirements.txt
+
+Configure your environment variables and MongoDB connection according to your project settings.
+
+Run database migrations if required by your configured Django database:
+
+python manage.py migrate
+
+Start the development server:
+
+python manage.py runserver
+
+3. Set Up the Frontend
+
+Open a new terminal and navigate to the frontend directory:
+
+cd frontend
+npm install
 npm run dev
-```
 
-**Edit a file directly in GitHub**
+Open the local URL displayed by Vite in your browser.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Note: Update the directory names and setup commands to match your actual repository structure. Django's standard ORM migrations do not automatically configure MongoDB; follow the database integration used in your project.
 
-**Use GitHub Codespaces**
+🔮 Future Enhancements
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- Complete fingerprint sensor integration.
+- Secure synchronization of patient records between hospitals.
+- Mobile application support for authorized healthcare professionals.
+- Multi-factor authentication and comprehensive audit logging.
+- Secure backup and disaster recovery.
+- Interoperability with healthcare standards such as HL7 FHIR.
 
-## What technologies are used for this project?
+🌍 Applications
 
-This project is built with:
+- Hospital emergency departments.
+- Emergency medical response services.
+- Healthcare networks requiring secure medical-record exchange.
+- Patient identification when individuals cannot communicate.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+📌 Project Information
 
-## How can I deploy this project?
+- Project Name: Medi Assist
+- Domain: Healthcare Technology and Biometric Authentication
+- Project Type: Healthcare Information Management System
+- Backend: Django REST Framework
+- Database: MongoDB
+- Frontend: React.js
 
-Simply open [Lovable](https://lovable.dev/projects/b6735062-6860-46bb-b987-9ad4a822442b) and click on Share -> Publish.
+🏁 Conclusion
 
-## Can I connect a custom domain to my Lovable project?
+Medi Assist aims to improve emergency healthcare information access through biometric patient identification and secure medical-record management. The project explores how modern web technologies and biometric authentication can support healthcare professionals in retrieving essential patient information when time is critical.
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Developed as an academic project exploring biometric authentication and emergency healthcare information systems.
