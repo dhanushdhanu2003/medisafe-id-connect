@@ -183,3 +183,4 @@ Medi Assist aims to improve emergency healthcare information access through biom
 ---
 
 Developed as an academic project exploring biometric authentication and emergency healthcare information systems.
+For more details or clarifications, feel free to email me at: dhanushcenagoku@gmail.com
